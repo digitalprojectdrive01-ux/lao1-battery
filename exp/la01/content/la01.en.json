@@ -1,0 +1,402 @@
+{
+  "meta": {
+    "code": "LA01_BATTERY",
+    "contentVersion": "1.2.0",
+    "title": "LA-01 · Lean Manufacturing Awareness",
+    "subtitle": "Lithium battery edition · 3D battery pack line with Captain Volty",
+    "minutes": 30,
+    "order": "Order: 50 battery packs, model X · due 10:00",
+    "stations": [
+      {
+        "id": "cell",
+        "vi": "Cấp cell đã grading",
+        "en": "Graded cell supply",
+        "note": "Trays of same-bin cells · cell lot number"
+      },
+      {
+        "id": "assy",
+        "vi": "Hàn/lắp ráp pack",
+        "en": "Welding & pack assembly",
+        "note": "Max 15 packs / 10 min"
+      },
+      {
+        "id": "eol",
+        "vi": "EOL test",
+        "en": "End-of-line test",
+        "note": "Insulation, voltage, BMS"
+      },
+      {
+        "id": "pack",
+        "vi": "Đóng gói",
+        "en": "Packing (DG)",
+        "note": "Lithium battery label · SOC check · cartoning · max 10 packs / 10 min"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "lesson",
+      "chip": "Start",
+      "principle": {
+        "vi": "Nhiệm vụ của ca",
+        "en": "Mission briefing"
+      },
+      "minutes": 2,
+      "scene": "deadline",
+      "volty": [
+        "Part 2 starts now! Let's apply the theory to a real shift on the battery pack line.",
+        "At 09:00 the line receives an order for 50 battery packs, model X. Each pack must use cells from the same bin, pass the EOL test, carry a lithium battery label with SOC within limits, and be packed by 10:00.",
+        "By 10:00, assembly has built 60 packs, but packing has only 40 packs ready to ship. Help the Line Leader find out why."
+      ],
+      "kpis": [
+        {
+          "label": "Assembled",
+          "value": "60 packs"
+        },
+        {
+          "label": "Ready to ship",
+          "value": "40 packs"
+        },
+        {
+          "label": "Ordered",
+          "value": "50 packs"
+        }
+      ],
+      "interaction": {
+        "type": "choice",
+        "id": "intro_met",
+        "prompt": "Has the line met the order?",
+        "options": [
+          {
+            "id": "met",
+            "text": "Yes"
+          },
+          {
+            "id": "notmet",
+            "text": "Not yet"
+          }
+        ],
+        "correct": "notmet",
+        "feedback": {
+          "met": "Not quite. Only 40 of the 50 ordered packs are ready to ship, so the line is 10 packs short. The figure 60 only tells you what assembly built.",
+          "notmet": "Correct. Only 40 of the 50 ordered packs are ready to ship, so the line is 10 packs short. The figure 60 only tells you what assembly built. Follow the rest of the line to see what happened."
+        }
+      },
+      "callout": {
+        "text": "In batteries, materials make up about 2/3 to 3/4 of a cell's cost. A pack that is built but cannot ship is expensive material sitting and waiting.",
+        "source": "Visual Capitalist / BNEF (data around 2021)",
+        "url": "https://www.visualcapitalist.com/breaking-down-the-cost-of-an-ev-battery-cell/",
+        "trust": "Research firm analysis"
+      }
+    },
+    {
+      "id": "value",
+      "kind": "lesson",
+      "chip": "Lesson 1",
+      "principle": {
+        "vi": "Giá trị khách hàng",
+        "en": "Value"
+      },
+      "minutes": 3,
+      "scene": "packZoom",
+      "volty": [
+        "Let's start from what the customer needs. A pack only counts as ready to ship when it meets all six conditions.",
+        "Click the pack in the 3D view to see each condition. Then choose the result that meets the order."
+      ],
+      "checklist": [
+        "Correct model X",
+        "Built from cells of the same bin/grade",
+        "Passed the EOL test",
+        "Lithium battery label applied, SOC within specification",
+        "Full quantity of 50 packs",
+        "Packed by 10:00"
+      ],
+      "interaction": {
+        "type": "choice",
+        "id": "value_pick",
+        "prompt": "Which result meets the order?",
+        "options": [
+          {
+            "id": "A",
+            "text": "50 X packs built from same-bin cells, passed EOL, labelled and SOC-checked, packed at 09:58."
+          },
+          {
+            "id": "B",
+            "text": "60 X packs assembled at 09:45, still waiting for EOL and packing."
+          },
+          {
+            "id": "C",
+            "text": "50 X packs packed at 09:58, but 10 of them were built with cells from the wrong bin."
+          }
+        ],
+        "correct": "A",
+        "feedback": {
+          "A": "Correct, all six conditions are met.",
+          "B": "B has only reached the assembly milestone. Packs that have not passed EOL and are not packed cannot ship.",
+          "C": "C has only 40 good packs. A bin mix-up cannot be seen by eye; it only shows up at EOL or at the customer."
+        }
+      },
+      "callout": {
+        "text": "Cell sorting machines are often set to about 5 mV OCV and 3 mΩ IR tolerance. Mismatched cells in one pack age early, drift out of balance and risk overheating.",
+        "source": "Battery Design (typical values; real limits follow the TTI internal spec)",
+        "url": "https://www.batterydesign.net/essential-processes-behind-reliable-lithium-battery-packs/",
+        "trust": "Technical reference"
+      }
+    },
+    {
+      "id": "stream",
+      "kind": "lesson",
+      "chip": "Lesson 2",
+      "principle": {
+        "vi": "Dòng giá trị",
+        "en": "Value Stream"
+      },
+      "minutes": 4,
+      "scene": "stream",
+      "volty": [
+        "An order passes through four stations. Each tray carries the cell lot number and the pack serial numbers: that is the basis of traceability.",
+        "Before reaching our line, the cells already spent many days in formation and aging at the cell plant.",
+        "Choose the direction of the two flows: the product flow and the information flow. Then follow a tray of 10 packs through the line."
+      ],
+      "interaction": {
+        "type": "multi",
+        "id": "stream_arrows",
+        "parts": [
+          {
+            "id": "product",
+            "prompt": "Which way does the product flow (pack trays) go?",
+            "options": [
+              {
+                "id": "fwd",
+                "text": "Cell supply → Assembly → EOL → Packing"
+              },
+              {
+                "id": "back",
+                "text": "Packing → EOL → Assembly → Cell supply"
+              }
+            ],
+            "correct": "fwd"
+          },
+          {
+            "id": "info",
+            "prompt": "Which way does the replenishment signal (kanban) go in this example?",
+            "options": [
+              {
+                "id": "fwd",
+                "text": "Assembly → Packing"
+              },
+              {
+                "id": "back",
+                "text": "Packing → Assembly"
+              }
+            ],
+            "correct": "back"
+          }
+        ],
+        "feedbackOk": "The product flow shows where a tray goes. The information flow shows when and how many trays to replenish. EOL test, label and SOC remain conditions for hand-off. The cell lot number travels with the tray, so if something goes wrong the line finds the affected packs in minutes instead of days.",
+        "feedbackWrong": "Not quite. The product moves toward packing. The using process (packing) sends a signal back to the supplying process (assembly). Try again."
+      },
+      "callout": {
+        "text": "At a cell plant, formation and aging can take 3 days to 3 weeks and account for about 1/3 of equipment investment. Cells reaching the pack line already carry a lot of value and time.",
+        "source": "Battery Design; ORNL",
+        "url": "https://www.batterydesign.net/manufacture/cell-manufacturing/battery-cell-manufacturing-process/formation-aging/",
+        "trust": "Technical reference + national laboratory"
+      }
+    },
+    {
+      "id": "flow",
+      "kind": "sim",
+      "chip": "Lesson 3",
+      "principle": {
+        "vi": "Dòng chảy",
+        "en": "Flow"
+      },
+      "minutes": 5,
+      "scene": "simV1",
+      "volty": [
+        "Packing can handle up to 10 packs every 10 minutes, including labelling, SOC check and cartoning, as long as it receives trays that passed EOL.",
+        "Round 1 uses a fixed-batch hand-off rule: 30 packs (3 trays) at a time. Click Run round 1 and watch the waiting area before packing."
+      ],
+      "interaction": {
+        "type": "choice",
+        "id": "flow_check",
+        "requiresSim": "V1",
+        "prompt": "In the first 20 minutes, packing received no trays. What do you check first?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Raise the assembly target for every interval."
+          },
+          {
+            "id": "B",
+            "text": "Compare when trays passed EOL with when they were actually handed off."
+          },
+          {
+            "id": "C",
+            "text": "Skip the EOL test or the SOC check so trays arrive faster."
+          }
+        ],
+        "correct": "B",
+        "blocked": [
+          "C"
+        ],
+        "feedback": {
+          "A": "Assembly has already built 60 packs. The data to look at first is why packing was starved in the first two intervals.",
+          "B": "Correct. Trays passed EOL in the first interval, but the 30-pack batch hand-off rule held them upstream.",
+          "C": "Never. EOL, label and SOC are shipping conditions and dangerous-goods safety requirements. A pack missing these steps cannot ship. Check the hand-off rule and keep every control step."
+        }
+      },
+      "callout": {
+        "text": "With 25 steps at 99.5% yield each, the cumulative yield drops to about 88%. Quality has to be built in at every station.",
+        "source": "MDPI Batteries 2023",
+        "url": "https://mdpi.com/2313-0105/9/11/555",
+        "trust": "Scientific review article"
+      }
+    },
+    {
+      "id": "pull",
+      "kind": "game",
+      "chip": "Lesson 4",
+      "principle": {
+        "vi": "Cấp theo nhu cầu",
+        "en": "Pull"
+      },
+      "minutes": 6,
+      "scene": "simV2",
+      "volty": [
+        "Round 2: packing sends a 10-pack signal for each interval that still has demand. Assembly prepares exactly that quantity, using same-bin cell trays still within storage life, in FIFO order.",
+        "In each interval, read the signal and choose an action. Watch out, something abnormal may happen!"
+      ],
+      "actions": [
+        {
+          "id": "supply_one",
+          "text": "Supply 1 tray per the signal",
+          "key": "1"
+        },
+        {
+          "id": "supply_extra",
+          "text": "Supply extra even without a signal",
+          "key": "2"
+        },
+        {
+          "id": "stop_quarantine",
+          "text": "Stop – quarantine – report to Line Leader",
+          "key": "3"
+        },
+        {
+          "id": "end_order",
+          "text": "End supply for this order",
+          "key": "4"
+        }
+      ],
+      "eventText": "While loading cells for the next tray, a cell falls to the floor. The board still shows remaining demand.",
+      "feedback": {
+        "supplied": "One tray meets exactly what this interval asked for.",
+        "quarantined": "Correct. A dropped cell can be damaged inside even if it looks fine. Put it in the designated quarantine bin, not back in the tray or in the normal scrap bin, and report to the Line Leader. A same-bin replacement cell has been fitted and confirmed per SOP, so you can continue supplying on signal.",
+        "ended": "The order is complete. Watch the signal for the next order.",
+        "unsafe_continue": "Keeping the flow going is never more important than safety. A damaged cell can short or go into thermal runaway and spread to neighbouring cells. Try again.",
+        "event_end": "The order still has demand and a dropped cell has not been dealt with. Handle the abnormality first.",
+        "overproduce": "Supplying extra adds battery stock to the area (overproduction). Replenishment follows the confirmed signal.",
+        "no_abnormality": "There is no abnormality right now. Stop when something is abnormal; this interval has a clear signal.",
+        "demand_remains": "The order still has demand. Do not end supply yet.",
+        "no_signal": "There is no more signal and the order is complete. Supplying more would create unnecessary stock.",
+        "wrong": "Not quite, try again."
+      },
+      "variant": "Question bank variant: a cell tray has passed its storage life. The right action is still to stop, set the tray aside and report to the Line Leader for an OCV re-check per procedure.",
+      "callout": {
+        "text": "Cell makers advise against using cells that were dropped, dented, have torn sleeves or smell of electrolyte. According to FM, batteries that go into thermal runaway have often been abused: dropped, overcharged or punctured.",
+        "source": "Samsung 30Q datasheet; FM",
+        "url": "https://www.fm.com/insights/lithium-ion-battery-hazards-fm-releases-first-ever-comprehensive-guidance",
+        "trust": "Manufacturer + risk insurer"
+      }
+    },
+    {
+      "id": "perfection",
+      "kind": "lesson",
+      "chip": "Lesson 5",
+      "principle": {
+        "vi": "Cải tiến liên tục",
+        "en": "Perfection"
+      },
+      "minutes": 4,
+      "scene": "compare",
+      "volty": [
+        "The results suggest a small trial: change the hand-off rule between the EOL test and packing.",
+        "Any change to the number of waiting trays or where stock is placed must first be approved by EHS and the change control process. Now choose how to measure it."
+      ],
+      "interaction": {
+        "type": "metrics",
+        "id": "perfection_metrics",
+        "primaryPrompt": "Primary measure",
+        "secondaryPrompt": "Supporting measure",
+        "options": [
+          {
+            "id": "ontime",
+            "text": "Packs that passed EOL, packed to spec and ready to ship on time"
+          },
+          {
+            "id": "starved",
+            "text": "Times packing was starved while demand remained"
+          },
+          {
+            "id": "waiting",
+            "text": "Packs still waiting for packing at the deadline"
+          },
+          {
+            "id": "assembled",
+            "text": "Packs assembled"
+          }
+        ],
+        "primaryCorrect": "ontime",
+        "secondaryCorrect": [
+          "starved",
+          "waiting"
+        ],
+        "feedback": {
+          "ok": "Correct. The primary measure shows directly how well the order is met; the supporting measure explains why.",
+          "assembled": "Packs assembled only shows one station's output. Add on-time packs to know whether the order was met.",
+          "primary": "The primary measure should be packs ready to ship on time, because that is what the customer receives.",
+          "secondary": "The supporting measure should explain why: starved intervals or packs still waiting at the deadline."
+        }
+      },
+      "closing": "Record before-and-after figures for two intervals with the same model, demand, duration and comparable operating conditions. Keep EOL, label, SOC and safety conditions unchanged. Agree the next step with the Line Leader based on the result.",
+      "callout": {
+        "text": "Fraunhofer FFB reports that 15–30% scrap in the first years is common at cell plants, and about 10% remains after 5 years. Improvement in the battery industry is a multi-year journey.",
+        "source": "Fraunhofer FFB (estimate for gigafactory scale)",
+        "url": "https://www.ffb.fraunhofer.de/en/press/news/the-ramp-up-of-a-gigafactory-in-battery-cell-production.html",
+        "trust": "Research institute"
+      }
+    },
+    {
+      "id": "quiz",
+      "kind": "quiz",
+      "chip": "Assessment",
+      "principle": {
+        "vi": "Đánh giá cuối khóa",
+        "en": "Final check"
+      },
+      "minutes": 6,
+      "scene": "eval",
+      "volty": [
+        "Final stage! Line B needs 40 packs of model Y, packed by 14:00. Assembly has completed 48 packs that passed EOL, but packing has only 32 packs ready to ship.",
+        "The log shows packing was short of trays in the first two intervals and 16 packs were still waiting at cut-off. You need at least 5 of 6 correct, and questions 3 and 4 must be correct."
+      ]
+    },
+    {
+      "id": "done",
+      "kind": "done",
+      "chip": "Complete",
+      "principle": {
+        "vi": "Tổng kết",
+        "en": "Wrap-up"
+      },
+      "minutes": 0,
+      "scene": "celebrate",
+      "volty": [
+        "You have completed LA-01! Remember four things: understand what the customer needs, see the pack's path across the whole line, supply on signal within safe limits, and prove improvements with data.",
+        "Next step: LA-02, hunting DOWNTIME wastes on the battery line."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean Academy shell (dev) · LA-01 battery</title>
+<style>
+  body { margin: 0; font-family: "Segoe UI", Inter, Arial, sans-serif; background: #f4f7f9; color: #17273a; }
+  header { display: flex; gap: 12px; align-items: center; padding: 10px 16px; background: #1E3656; color: #fff; flex-wrap: wrap; }
+  header b { font-size: 15px; } header .sp { flex: 1; }
+  input, button { font: inherit; min-height: 36px; border-radius: 8px; border: 1px solid #c9d3dc; padding: 0 10px; }
+  button { background: #13A89E; border-color: #13A89E; color: #fff; font-weight: 600; cursor: pointer; }
+  a { color: #fff; }
+  main { display: grid; grid-template-columns: 1fr 340px; height: calc(100vh - 58px); }
+  iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+  aside { overflow: auto; border-left: 1px solid #d8e0e7; background: #fff; padding: 12px; font-size: 13px; }
+  aside h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: #5b6b7c; margin: 4px 0 8px; }
+  .ev { border: 1px solid #d8e0e7; border-radius: 8px; padding: 6px 8px; margin-bottom: 6px; }
+  .ev .a { float: right; font-weight: 800; font-size: 11px; padding: 1px 6px; border-radius: 999px; background: #e3f5f3; color: #13A89E; }
+  .ev .a.E1 { background: #e4f3eb; color: #1F8A5B; }
+  .ev.rej { border-color: #D4442F; background: #fbe9e6; }
+  code { font-size: 12px; color: #5b6b7c; word-break: break-all; }
+  .empty { display: grid; place-items: center; height: 100%; color: #5b6b7c; text-align: center; padding: 20px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; height: auto; } iframe { height: 80vh; } }
+</style>
+</head>
+<body>
+<header>
+  <b>Lean Academy · shell (dev)</b>
+  <form id="f"><input id="m" placeholder="Member ID" maxlength="16" required> <input id="n" placeholder="Tên / Name" maxlength="40"> <select id="lg" aria-label="Ngôn ngữ / Language"><option value="vi">VI</option><option value="en">EN</option></select> <button>Mở LA-01</button></form>
+  <span class="sp"></span>
+  <a href="/exp/la01/">Mở độc lập / lớp học ↗</a>
+</header>
+<main>
+  <div id="host"><div class="empty">Nhập Member ID để Lean Academy cấp launch-context và mở Experience LA-01 trong khung này.<br>Sự kiện E0 từ Experience và kết quả quiz E1 sẽ hiện ở cột bên phải.</div></div>
+  <aside><h2>Sổ sự kiện</h2><div id="log"></div></aside>
+</main>
+<script type="module">
+const log = document.getElementById('log');
+let session = null, since = 0;
+function add(e, rejected) {
+  const d = document.createElement('div'); d.className = 'ev' + (rejected ? ' rej' : '');
+  const a = document.createElement('span'); a.className = 'a ' + (e.assurance || ''); a.textContent = rejected ? 'TỪ CHỐI' : (e.assurance || ''); d.append(a);
+  const t = document.createElement('b'); t.textContent = e.event; d.append(t, document.createElement('br'));
+  const c = document.createElement('code'); c.textContent = JSON.stringify(e.payload) + (rejected ? ' — ' + rejected : ''); d.append(c);
+  log.prepend(d);
+}
+document.getElementById('f').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const learner = document.getElementById('m').value.trim().toUpperCase(), name = document.getElementById('n').value.trim();
+  const r = await fetch('/api/experiences/launch-context', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ experience_code: 'LA01_BATTERY', learner }) }).then(r => r.json());
+  if (!r.session_id) return alert(r.message || 'Lỗi');
+  session = r.session_id;
+  const u = new URL(r.launch_url, location.origin);
+  u.search = new URLSearchParams({ session_id: session, learner, name, lang: document.getElementById('lg').value, parent_origin: location.origin }).toString();
+  const f = document.createElement('iframe'); f.src = u; f.title = 'LA-01 Experience'; f.allow = 'fullscreen';
+  document.getElementById('host').replaceChildren(f);
+});
+// Shell side of the contract: check origin, forward to the API.
+window.addEventListener('message', async (ev) => {
+  if (ev.origin !== location.origin) return;
+  const m = ev.data;
+  if (!m || m.type !== 'pa.event' || m.session_id !== session) return;
+  const r = await fetch('/api/experiences/callback', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ session_id: m.session_id, event: m.event, payload: m.payload }) });
+  const body = await r.json();
+  if (!r.ok) add({ event: m.event, payload: m.payload }, body.message);
+});
+setInterval(async () => {
+  const r = await fetch('/api/experiences/events?since_seq=' + since).then(r => r.json()).catch(() => ({ events: [] }));
+  for (const e of r.events) { since = Math.max(since, e.seq); add(e); }
+}, 1500);
+</script>
+</body>
+</html>

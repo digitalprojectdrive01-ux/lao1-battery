@@ -1,0 +1,393 @@
+{
+  "meta": {
+    "part": 1,
+    "title": "Phần 1 · Lý thuyết",
+    "en": "Part 1 · Theory",
+    "minutes": 15,
+    "model": "G.T.V.T · Giới thiệu – Trình bày – Vận dụng – Tổng kết",
+    "contentVersion": "1.2.0"
+  },
+  "steps": [
+    {
+      "id": "t-intro",
+      "kind": "theory",
+      "part": 1,
+      "phase": "Giới thiệu",
+      "chip": "LT1",
+      "principle": { "vi": "Lean là gì?", "en": "What is Lean?" },
+      "goal": "Nói được Lean là gì bằng một câu, và vì sao nó quan trọng với chuyền pin.",
+      "minutes": 1.5,
+      "volty": [
+        "Chào bạn, mình là Captain Volty! 15 phút tới mình học 6 ý chính của Lean, mỗi ý có hình minh họa.",
+        "Xem hình bên cạnh trước, rồi đọc thẻ. Bấm ↻ để xem lại hình bất cứ lúc nào."
+      ],
+      "cards": [
+        {
+          "visual": "lean-filter",
+          "title": "Lean = giữ cái khách cần, bỏ cái khách không cần",
+          "lead": "Mỗi việc trên chuyền hoặc làm pack tốt lên, hoặc chỉ tốn thời gian.",
+          "bullets": [
+            "Lean (sản xuất tinh gọn) giúp nhìn ra phần tốn thời gian mà khách hàng không trả tiền.",
+            "Lean không phải là làm vội hay cắt người.",
+            "Mọi bước an toàn và chất lượng luôn được giữ nguyên."
+          ],
+          "example": "Bạn gọi một tô phở: bạn trả tiền cho tô phở ngon, nóng, đúng món. Bạn không trả tiền cho 15 phút ngồi chờ.",
+          "terms": [{ "t": "Lean", "d": "Cách làm việc bắt nguồn từ Toyota (TPS): tạo đúng giá trị, bỏ lãng phí." }]
+        },
+        {
+          "visual": "battery-cost",
+          "title": "Vì sao chuyền pin càng cần Lean?",
+          "lead": "Cell là thứ đắt nhất trên chuyền, và pin là hàng nguy hiểm.",
+          "bullets": [
+            "Khoảng 3/4 giá một cell là tiền vật liệu. Một pack hỏng là mất gần hết số tiền đó.",
+            "Nhà máy cell mới thường hỏng 15–30% sản phẩm trong những năm đầu.",
+            "Để nhiều pin nằm chờ thì tốn chỗ và tăng nguy cơ cháy."
+          ],
+          "onLine": "Giảm lãng phí trên chuyền pin vừa tiết kiệm, vừa an toàn hơn.",
+          "source": { "text": "BNEF qua Visual Capitalist; Fraunhofer FFB", "url": "https://www.ffb.fraunhofer.de/en/press/news/the-ramp-up-of-a-gigafactory-in-battery-cell-production.html" }
+        },
+        {
+          "visual": "roadmap",
+          "title": "Lộ trình 15 phút của bạn",
+          "lead": "6 mục ngắn, mỗi mục kết thúc bằng 1 câu hỏi nhanh.",
+          "bullets": [
+            "Giá trị và lãng phí → 5 nguyên lý → Dòng giá trị của pin → Đẩy và kéo → Dừng khi có bất thường.",
+            "Cuối phần là bài kiểm tra 10 câu. Đạt từ 8 câu sẽ mở Phần 2 · Mô phỏng."
+          ]
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "id": "t-intro.check",
+        "prompt": "Câu nào nói đúng về Lean?",
+        "options": [
+          { "id": "A", "text": "Làm thật nhanh, bỏ bớt bước kiểm tra nếu cần." },
+          { "id": "B", "text": "Giữ cái khách hàng cần, bỏ lãng phí, giữ nguyên an toàn và chất lượng." },
+          { "id": "C", "text": "Giảm số người trên chuyền." }
+        ],
+        "correct": "B",
+        "feedback": {
+          "A": "Bỏ bước kiểm tra không phải Lean. Trên chuyền pin, đó là rủi ro an toàn.",
+          "B": "Đúng rồi! Lean bắt đầu từ khách hàng và không đánh đổi an toàn.",
+          "C": "Lean không nhằm cắt người. Lean bỏ lãng phí trong cách làm."
+        }
+      }
+    },
+    {
+      "id": "t-value",
+      "kind": "theory",
+      "part": 1,
+      "phase": "Trình bày",
+      "chip": "LT2",
+      "principle": { "vi": "Giá trị và lãng phí", "en": "Value vs. waste" },
+      "goal": "Xếp một việc bất kỳ trên chuyền vào đúng nhóm: tạo giá trị, cần thiết, hoặc lãng phí.",
+      "minutes": 2.5,
+      "volty": [
+        "Mọi việc trên chuyền rơi vào 1 trong 3 rổ: xanh, vàng, đỏ. Xem các việc rơi vào đúng rổ của nó."
+      ],
+      "cards": [
+        {
+          "visual": "three-bins",
+          "title": "Ba rổ: Xanh · Vàng · Đỏ",
+          "lead": "Hỏi một câu: \"Việc này có làm pack tốt hơn theo cách khách hàng muốn không?\"",
+          "groups": [
+            { "kind": "va", "name": "VA · Tạo giá trị", "text": "Làm pack thay đổi đúng như khách cần.", "ex": "Hàn cell thành pack, lắp BMS" },
+            { "kind": "nnva", "name": "NNVA · Cần thiết", "text": "Không làm pack tốt hơn, nhưng bắt buộc vì an toàn, chất lượng, luật.", "ex": "EOL test, kiểm SOC, dán nhãn pin lithium" },
+            { "kind": "nva", "name": "NVA · Lãng phí", "text": "Không tạo giá trị, có thể giảm hoặc bỏ.", "ex": "Pack nằm chờ, đi tìm khay, làm dư" }
+          ],
+          "terms": [
+            { "t": "VA", "d": "Value-added: tạo giá trị." },
+            { "t": "NNVA", "d": "Necessary non-value-added: cần thiết nhưng không tạo giá trị." },
+            { "t": "NVA", "d": "Non-value-added: lãng phí." }
+          ]
+        },
+        {
+          "visual": "nnva-gate",
+          "title": "Rổ vàng: giữ lại, làm cho khó sai",
+          "lead": "EOL, SOC, nhãn pin lithium là cổng an toàn. Pack phải đi qua cổng, không đi vòng.",
+          "bullets": [
+            "Không bao giờ bỏ các bước này để \"nhanh hơn\".",
+            "Lean làm cho cổng nhanh và khó sai hơn, ví dụ máy quét đối chiếu nhãn với mã hàng, cổng đo OCV/SOC trước khi đóng thùng.",
+            "Rổ đỏ thì khác: tìm nguyên nhân và giảm dần. LA-02 dạy cách săn 8 loại lãng phí."
+          ],
+          "example": "Thắt dây an toàn mất vài giây và không làm xe chạy nhanh hơn, nhưng không ai bỏ nó.",
+          "terms": [{ "t": "Poka-yoke", "d": "Chống sai: thiết kế để khó làm sai, ví dụ máy kêu khi nhãn không khớp." }]
+        }
+      ],
+      "check": {
+        "type": "classify",
+        "id": "t-value.classify",
+        "prompt": "Xếp 6 việc vào đúng rổ.",
+        "classes": [
+          { "id": "va", "text": "VA" },
+          { "id": "nnva", "text": "NNVA" },
+          { "id": "nva", "text": "NVA" }
+        ],
+        "items": [
+          { "id": "weld", "text": "Hàn nickel strip nối các cell thành pack", "correct": "va", "why": "Làm pack thay đổi đúng như khách cần." },
+          { "id": "eol", "text": "Chạy EOL test cách điện và BMS", "correct": "nnva", "why": "Không làm pack tốt hơn nhưng bắt buộc vì chất lượng, an toàn." },
+          { "id": "label", "text": "Dán nhãn pin lithium và kiểm SOC trước khi đóng thùng", "correct": "nnva", "why": "Yêu cầu hàng nguy hiểm. Giữ lại và chống sai." },
+          { "id": "wait", "text": "30 pack đạt EOL nằm chờ gom lô trước đóng gói", "correct": "nva", "why": "Chờ và tồn kho: lãng phí, lại tăng lượng pin trong khu vực." },
+          { "id": "search", "text": "Đi qua khu khác tìm khay cell đúng bin", "correct": "nva", "why": "Đi lại và tìm kiếm: lãng phí." },
+          { "id": "bms", "text": "Lắp và kết nối BMS vào pack", "correct": "va", "why": "Thêm chức năng khách hàng cần." }
+        ]
+      }
+    },
+    {
+      "id": "t-principles",
+      "kind": "theory",
+      "part": 1,
+      "phase": "Trình bày",
+      "chip": "LT3",
+      "principle": { "vi": "5 nguyên lý Lean", "en": "Five Lean principles" },
+      "goal": "Nhớ 5 nguyên lý theo đúng thứ tự, và biết mỗi nguyên lý hỏi câu gì.",
+      "minutes": 2.5,
+      "volty": [
+        "5 nguyên lý là 5 câu hỏi nối nhau thành một vòng. Bấm từng ô để nghe câu hỏi của nó."
+      ],
+      "cards": [
+        {
+          "visual": "principles-loop",
+          "title": "Vòng 5 câu hỏi của Lean",
+          "lead": "Đi theo thứ tự 1 → 5, xong lại quay về 1.",
+          "principles": [
+            { "id": "value", "vi": "Giá trị", "en": "Value", "q": "Khách hàng thật sự cần gì?", "text": "Đúng mã, đúng bin cell, đạt EOL, nhãn và SOC đúng, đủ số, đúng hạn." },
+            { "id": "stream", "vi": "Dòng giá trị", "en": "Value Stream", "q": "Sản phẩm và thông tin đi qua những đâu?", "text": "Vẽ ra mọi bước từ lúc nhận đơn tới lúc giao, để thấy chỗ nào đang chờ." },
+            { "id": "flow", "vi": "Dòng chảy", "en": "Flow", "q": "Làm sao cho hàng chảy đều, không dồn ứ?", "text": "Giảm gom lô, giảm hàng chờ giữa các trạm." },
+            { "id": "pull", "vi": "Kéo", "en": "Pull", "q": "Ai báo khi nào cần làm thêm?", "text": "Trạm sau phát tín hiệu, trạm trước chỉ cấp đúng lượng được yêu cầu." },
+            { "id": "perfection", "vi": "Hoàn thiện", "en": "Perfection", "q": "Làm sao tốt hơn mỗi ngày?", "text": "Thử thay đổi nhỏ, đo bằng số liệu, rồi bắt đầu lại vòng." }
+          ],
+          "example": "Như nấu một bữa cơm: hỏi cả nhà muốn ăn gì → lên danh sách việc → nấu cho kịp giờ → ai đói thì dọn → lần sau nấu khéo hơn.",
+          "source": { "text": "Lean Enterprise Institute", "url": "https://www.lean.org/lexicon-terms/lean-thinking-and-practice/" }
+        }
+      ],
+      "check": {
+        "type": "order",
+        "id": "t-principles.order",
+        "prompt": "Bấm lần lượt 5 nguyên lý theo đúng thứ tự.",
+        "items": [
+          { "id": "pull", "text": "Pull · Kéo" },
+          { "id": "value", "text": "Value · Giá trị" },
+          { "id": "perfection", "text": "Perfection · Hoàn thiện" },
+          { "id": "flow", "text": "Flow · Dòng chảy" },
+          { "id": "stream", "text": "Value Stream · Dòng giá trị" }
+        ],
+        "correctOrder": ["value", "stream", "flow", "pull", "perfection"],
+        "feedbackOk": "Chuẩn! Bắt đầu từ khách hàng, kết thúc bằng cải tiến, rồi lặp lại.",
+        "feedbackWrong": "Chưa đúng. Gợi ý: luôn bắt đầu từ khách hàng (Value), nhìn cả dòng (Value Stream) trước khi làm cho nó chảy (Flow)."
+      }
+    },
+    {
+      "id": "t-stream",
+      "kind": "theory",
+      "part": 1,
+      "phase": "Trình bày",
+      "chip": "LT4",
+      "principle": { "vi": "Dòng giá trị của pin", "en": "Battery value stream" },
+      "goal": "Kể được hành trình của một cell, từ nhà máy cell tới thùng hàng ở chuyền mình.",
+      "minutes": 2.5,
+      "volty": [
+        "Theo chân một cell đi từ lúc còn là hồ điện cực tới lúc nằm trong thùng hàng. Để ý xem nó phải chờ ở đâu lâu nhất."
+      ],
+      "cards": [
+        {
+          "visual": "cell-journey",
+          "title": "Chặng 1 · Nhà máy cell",
+          "lead": "Phần lớn thời gian, cell chỉ nằm chờ: hóa thành (formation) và ủ ổn định (aging).",
+          "bullets": [
+            "Các bước làm điện cực chạy rất nhanh. Formation và aging kéo dài từ vài ngày tới khoảng 3 tuần.",
+            "Cuối chặng, mỗi cell được đo OCV/IR và xếp vào một bin. Vì vậy một pack phải dùng cell cùng bin."
+          ],
+          "onLine": "Cell tới tay mình đã mang rất nhiều thời gian và tiền. Cầm cẩn thận, dùng đúng bin.",
+          "terms": [
+            { "t": "Formation", "d": "Hóa thành: sạc–xả lần đầu để cell bắt đầu hoạt động." },
+            { "t": "Aging", "d": "Ủ ổn định: để cell nghỉ rồi đo lại, loại cell yếu." },
+            { "t": "OCV/IR", "d": "Điện áp hở mạch / điện trở trong, dùng để xếp bin." }
+          ],
+          "source": { "text": "Battery Design; ORNL", "url": "https://www.batterydesign.net/manufacture/cell-manufacturing/battery-cell-manufacturing-process/formation-aging/" }
+        },
+        {
+          "visual": "pack-line-flows",
+          "title": "Chặng 2 · Chuyền pack của chúng ta",
+          "lead": "Hàng đi một chiều, thông tin đi chiều ngược lại.",
+          "bullets": [
+            "Hàng (mũi tên xanh): Cấp cell đã grading → Hàn/lắp ráp → EOL test → Đóng gói.",
+            "Thông tin (thẻ vàng): đóng gói báo ngược về trạm trước khi cần thêm hàng.",
+            "Mã lô cell và số serial pack đi theo khay, nên khi có sự cố có thể truy ra đúng pack trong vài phút."
+          ],
+          "terms": [{ "t": "Truy xuất (traceability)", "d": "Biết pack nào dùng cell lô nào, làm lúc nào, ở đâu." }]
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "id": "t-stream.check",
+        "prompt": "Trong nhà máy cell, cell phải chờ lâu nhất ở đâu?",
+        "options": [
+          { "id": "A", "text": "Tráng phủ điện cực (coating)" },
+          { "id": "B", "text": "Hóa thành và ủ ổn định (formation & aging)" },
+          { "id": "C", "text": "Xẻ băng (slitting)" }
+        ],
+        "correct": "B",
+        "feedback": {
+          "A": "Tráng phủ chạy liên tục, rất nhanh. Chỗ chờ lâu nhất là formation và aging.",
+          "B": "Đúng! Vài ngày tới khoảng 3 tuần.",
+          "C": "Xẻ băng khá nhanh. Chỗ chờ lâu nhất là formation và aging."
+        }
+      }
+    },
+    {
+      "id": "t-flowpull",
+      "kind": "theory",
+      "part": 1,
+      "phase": "Trình bày",
+      "chip": "LT5",
+      "principle": { "vi": "Đẩy và kéo", "en": "Push vs. Pull" },
+      "goal": "Phân biệt đẩy và kéo, biết lấy khay theo FIFO và khi nào không được cấp.",
+      "minutes": 2.5,
+      "volty": [
+        "Cùng một chuyền, hai cách cấp hàng. Xem hình: hàng chờ ở hàng trên dồn lên thế nào, còn hàng dưới thì sao?"
+      ],
+      "cards": [
+        {
+          "visual": "push-vs-pull",
+          "title": "Đẩy theo lô · Kéo theo tín hiệu",
+          "lead": "Đẩy: trạm trước làm xong là dồn sang. Kéo: trạm sau báo cần bao nhiêu, trạm trước cấp đúng chừng đó.",
+          "compare": [
+            { "label": "Đẩy (push)", "kind": "nva", "points": ["Hàng dồn thành đống giữa hai trạm", "Trạm sau lúc ngồi chờ, lúc bị ngập", "Tồn pin tăng"] },
+            { "label": "Kéo (pull)", "kind": "va", "points": ["Mỗi lần một khay, theo thẻ báo", "Hàng chảy đều", "Dễ thấy chỗ bất thường"] }
+          ],
+          "example": "Quầy buffet: bếp nấu thêm khi khay sắp hết (kéo), thay vì nấu một nồi thật to từ sáng để nguội dần (đẩy).",
+          "terms": [{ "t": "Kanban", "d": "Thẻ hoặc tín hiệu báo trạm trước cần cấp thêm bao nhiêu." }]
+        },
+        {
+          "visual": "fifo-shelf",
+          "title": "FIFO: vào trước, ra trước, và còn hạn",
+          "lead": "Luôn lấy khay cell vào trước, nếu khay đó còn trong hạn lưu kho.",
+          "bullets": [
+            "Cell để lâu sẽ tự xả, điện áp OCV bị lệch.",
+            "Khay quá hạn: không cấp vào chuyền. Tách ra và báo Line Leader để đo lại OCV theo SOP.",
+            "Số khay được để chờ có giới hạn do EHS duyệt. Không bao giờ để hàng tràn ra lối đi."
+          ],
+          "example": "Tủ lạnh nhà bạn: hộp sữa mua trước uống trước, hộp nào quá hạn thì để riêng, không uống.",
+          "source": { "text": "Samsung 30Q datasheet; FM DS 7-112", "url": "https://www.fm.com/insights/lithium-ion-battery-hazards-fm-releases-first-ever-comprehensive-guidance" }
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "id": "t-flowpull.check",
+        "prompt": "Đóng gói báo cần 1 khay 10 pack. Lắp ráp đang có sẵn 30 pack đạt EOL. Theo cách kéo, bạn làm gì?",
+        "options": [
+          { "id": "A", "text": "Chuyển cả 30 pack cho đỡ phải đi nhiều lần." },
+          { "id": "B", "text": "Chuyển đúng 1 khay 10 pack theo tín hiệu." },
+          { "id": "C", "text": "Chờ gom đủ 50 pack rồi chuyển một lần." }
+        ],
+        "correct": "B",
+        "feedback": {
+          "A": "Cấp dư làm hàng dồn ở khu chờ đóng gói và tăng tồn pin.",
+          "B": "Đúng! Cấp đúng lượng được báo.",
+          "C": "Gom lô khiến đóng gói ngồi chờ, rồi lại bị ngập hàng."
+        }
+      }
+    },
+    {
+      "id": "t-jidoka",
+      "kind": "theory",
+      "part": 1,
+      "phase": "Vận dụng",
+      "chip": "LT6",
+      "principle": { "vi": "Dừng khi có bất thường", "en": "Jidoka & Perfection" },
+      "goal": "Biết làm ngay 3 bước khi gặp cell bất thường, và cách đo một cải tiến nhỏ.",
+      "minutes": 2,
+      "volty": [
+        "Lean không phải giữ chuyền chạy bằng mọi giá. Gặp bất thường thì dừng đúng lúc, đó mới là Lean."
+      ],
+      "cards": [
+        {
+          "visual": "jidoka-steps",
+          "title": "3 bước: Dừng – Cách ly – Báo",
+          "lead": "Cell rơi, móp, phồng, rách vỏ bọc, nóng hoặc có mùi lạ: không bao giờ cấp tiếp.",
+          "steps": [
+            { "n": "1", "t": "Dừng", "d": "Ngừng cấp cell vào khay." },
+            { "n": "2", "t": "Cách ly", "d": "Đặt cell vào thùng cách ly theo quy định. Không bỏ vào thùng phế phẩm thường." },
+            { "n": "3", "t": "Báo", "d": "Báo Line Leader theo SOP báo bất thường (andon)." }
+          ],
+          "example": "Đèn cảnh báo trên xe sáng lên thì bạn dừng xe kiểm tra, không cố chạy cho kịp giờ.",
+          "terms": [{ "t": "Jidoka", "d": "Tự động hóa có trí tuệ con người (autonomation): phát hiện bất thường là dừng, không cho lỗi đi tiếp." }],
+          "source": { "text": "Samsung 30Q datasheet; FM", "url": "https://www.fm.com/insights/lithium-ion-battery-hazards-fm-releases-first-ever-comprehensive-guidance" }
+        },
+        {
+          "visual": "improve-measure",
+          "title": "Hoàn thiện: thử nhỏ, đo bằng số",
+          "lead": "Mỗi lần chỉ đổi một điều, rồi so trước và sau trong điều kiện giống nhau.",
+          "bullets": [
+            "Con số quan trọng nhất là thứ khách nhận được: số pack đạt, đóng gói đúng quy cách, giao đúng hạn.",
+            "Đừng chỉ nhìn số pack lắp ráp được.",
+            "Mọi thay đổi về số khay chờ hay vị trí đặt hàng đều phải qua kiểm soát thay đổi (change control) và EHS duyệt."
+          ],
+          "terms": [{ "t": "PDCA", "d": "Lập kế hoạch → Làm → Kiểm tra → Điều chỉnh: vòng cải tiến nhỏ." }]
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "id": "t-jidoka.check",
+        "prompt": "Bạn thấy một cell trong khay bị phồng nhẹ, chuyền đang gấp đơn. Làm gì?",
+        "options": [
+          { "id": "A", "text": "Cấp tiếp vì cell vẫn đo được OCV." },
+          { "id": "B", "text": "Dừng – cách ly cell vào thùng cách ly – báo Line Leader." },
+          { "id": "C", "text": "Bỏ cell vào thùng phế phẩm thường rồi làm tiếp." }
+        ],
+        "correct": "B",
+        "blocked": ["A", "C"],
+        "feedback": {
+          "A": "Không bao giờ. Cell phồng có thể hỏng bên trong, gây chập hoặc thoát nhiệt.",
+          "B": "Đúng! An toàn trước, dòng chảy sau.",
+          "C": "Thùng phế phẩm thường không dành cho cell hỏng. Cell phải vào thùng cách ly và báo Line Leader."
+        }
+      }
+    },
+    {
+      "id": "t-recap",
+      "kind": "theory",
+      "part": 1,
+      "phase": "Tổng kết",
+      "chip": "LT7",
+      "principle": { "vi": "Tổng kết Phần 1", "en": "Part 1 recap" },
+      "goal": "Ôn nhanh 5 điều trước khi làm bài kiểm tra.",
+      "minutes": 1,
+      "volty": [
+        "5 điều mang xuống chuyền. Xong mục này là bài kiểm tra 10 câu, đúng từ 8 câu sẽ mở Phần 2."
+      ],
+      "cards": [
+        {
+          "visual": "recap-tiles",
+          "title": "5 điều cần nhớ",
+          "recap": [
+            { "icon": "target", "t": "Khách hàng quyết định giá trị", "d": "Đúng mã, đúng bin, đạt EOL, nhãn và SOC đúng, đủ số, đúng hạn." },
+            { "icon": "bins", "t": "3 rổ", "d": "Xanh làm tốt · Vàng giữ và chống sai · Đỏ giảm dần." },
+            { "icon": "loop", "t": "5 nguyên lý", "d": "Value → Value Stream → Flow → Pull → Perfection." },
+            { "icon": "kanban", "t": "Kéo theo tín hiệu", "d": "FIFO còn hạn, tồn chờ trong giới hạn EHS đã duyệt." },
+            { "icon": "stop", "t": "Bất thường thì dừng", "d": "Dừng – cách ly – báo Line Leader." }
+          ]
+        }
+      ],
+      "check": {
+        "type": "ack",
+        "id": "t-recap.ack",
+        "prompt": "Mình đã sẵn sàng làm bài kiểm tra lý thuyết."
+      }
+    },
+    {
+      "id": "t-quiz",
+      "kind": "quiz",
+      "part": 1,
+      "quizPart": "theory",
+      "phase": "Tổng kết",
+      "chip": "KT LT",
+      "principle": { "vi": "Kiểm tra lý thuyết", "en": "Theory check" },
+      "minutes": 3,
+      "volty": [
+        "10 câu, cần đúng ít nhất 8 câu (80%), trong đó bắt buộc đúng 2 câu an toàn. Bạn có tối đa 3 lượt."
+      ]
+    }
+  ]
+}

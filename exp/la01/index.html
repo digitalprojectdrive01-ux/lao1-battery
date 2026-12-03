@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LA-01 · Lean Awareness — Chuyền pack pin 3D cùng Captain Volty</title>
+  <meta name="description" content="LA-01 Lean Manufacturing Awareness, lithium battery edition · phiên bản ngành pin lithium. A Lean Academy experience (VI | EN).">
+  <meta name="theme-color" content="#1E3656">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./visuals.css">
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+  <a class="skip" href="#panel" data-i18n="skip">Bỏ qua khung 3D, tới bài học</a>
+
+  <!-- Gate: choose mode -->
+  <section id="gate" class="gate" aria-labelledby="gateTitle">
+    <div class="gate-card">
+      <div class="lang-switch gate-lang" role="group" data-i18n-attr="aria-label:lang.label" aria-label="Ngôn ngữ"><button type="button" data-lang="vi" aria-pressed="true" lang="vi" title="Tiếng Việt">VI</button><button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button></div>
+      <div class="gate-hero">
+        <img class="volty-img lg" src="./assets/volty/captain.webp" alt="Captain Volty">
+        <div>
+          <p class="eyebrow">Lean Academy · TTI Vietnam</p>
+          <h1 id="gateTitle">LA-01 · Lean Awareness</h1>
+          <p class="lead" data-i18n-html="gate.lead">Chuyền pack pin 3D cùng <strong>Captain Volty</strong>. Theo dõi đơn 50 pack qua bốn trạm, thử hai cách bàn giao và quyết định bằng dữ liệu, không bỏ bước an toàn nào.</p>
+          <p class="meta" data-i18n="gate.meta">45 phút · 15 lý thuyết + 30 mô phỏng · Awareness</p>
+        </div>
+      </div>
+      <div class="gate-modes" role="tablist" aria-label="Chế độ học" data-i18n-attr="aria-label:gate.modes">
+        <button role="tab" class="mode-tab" aria-selected="true" data-mode="self" data-i18n="mode.self">Tự học</button>
+        <button role="tab" class="mode-tab" aria-selected="false" data-mode="join" data-i18n="mode.join">Vào lớp</button>
+        <button role="tab" class="mode-tab" aria-selected="false" data-mode="captain" data-i18n="mode.captain">Captain (trainer)</button>
+      </div>
+      <form id="gateForm" class="gate-form" novalidate>
+        <div class="field" data-for="self join">
+          <label for="fMember">Member ID</label>
+          <input id="fMember" name="member" autocomplete="off" inputmode="latin" placeholder="VD: VOLTY07" maxlength="16" data-i18n-attr="placeholder:f.member.ph">
+          <p class="hint" data-i18n="f.member.hint">2–16 ký tự chữ hoặc số. Tự chọn, không dùng mã nhân viên.</p>
+        </div>
+        <div class="field" data-for="self join captain">
+          <label for="fName" data-i18n="f.name">Tên hiển thị</label>
+          <input id="fName" name="name" autocomplete="nickname" maxlength="40">
+        </div>
+        <div class="field" data-for="join">
+          <label for="fRoom" data-i18n="f.room">Mã lớp</label>
+          <input id="fRoom" name="room" autocomplete="off" placeholder="VD: LAK-42" maxlength="8" data-i18n-attr="placeholder:f.room.ph">
+        </div>
+        <p id="gateError" class="form-error" role="alert"></p>
+        <button id="gateGo" class="btn primary lg" type="submit">Bắt đầu tự học</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- App -->
+  <div id="app" class="app" hidden>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">⚡</span><span><strong>LA-01</strong> · Volty Line 3D</span></div>
+      <nav id="stepper" class="stepper" aria-label="Tiến độ khóa học" data-i18n-attr="aria-label:nav.progress"></nav>
+      <div class="top-tools">
+        <span id="modeBadge" class="badge"></span>
+        <div class="lang-switch" role="group" aria-label="Ngôn ngữ" data-i18n-attr="aria-label:lang.label"><button type="button" data-lang="vi" aria-pressed="true" lang="vi" title="Tiếng Việt">VI</button><button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button></div>
+        <button id="btnView" class="icon-btn" type="button" aria-pressed="false" title="Chuyển 3D / 2D (V)" data-i18n-attr="title:btn.view">2D</button>
+        <button id="btnMotion" class="icon-btn" type="button" aria-pressed="false" title="Giảm chuyển động" data-i18n-attr="title:btn.motion; aria-label:btn.motion">◐</button>
+        <button id="btnCaptain" class="icon-btn" type="button" hidden title="Bảng điều khiển Captain (C)" data-i18n-attr="title:btn.captain; aria-label:btn.captain">☰</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="stage" aria-label="Chuyền pack pin" data-i18n-attr="aria-label:stage">
+        <div id="canvasHost" class="canvas-host"></div>
+        <div class="stage-overlay">
+          <div id="kpis" class="kpis" aria-live="polite"></div>
+          <button id="btnResetView" class="chip-btn" type="button" title="Về góc nhìn của bài" data-i18n-attr="title:resetView">↺ <span class="lbl" data-i18n="resetView.lbl">Góc nhìn bài</span></button>
+        </div>
+        <div id="flat" class="flat" aria-label="Sơ đồ bốn trạm dạng chữ" data-i18n-attr="aria-label:flat"></div>
+        <div id="illus" class="illus" aria-label="Hình minh họa bài lý thuyết" data-i18n-attr="aria-label:illus">
+          <div class="illus-bar">
+            <p id="illusCap" class="illus-cap"></p>
+            <div class="illus-progress"><span id="illusProg"></span><button id="btnReplay" class="chip-btn" type="button" title="Xem lại hình động" data-i18n-attr="title:replay" data-i18n="replay.lbl">↻ Xem lại</button></div>
+          </div>
+          <div id="illusFrame" class="illus-frame" title="Chạm để phóng to / thu nhỏ" data-i18n-attr="title:illus.zoom"></div>
+          <p class="zoom-hint" data-i18n="zoom.hint">Chạm vào hình để phóng to, vuốt ngang để xem</p>
+        </div>
+      </section>
+
+      <section id="panel" class="panel" tabindex="-1" aria-live="off">
+        <header class="lesson-head">
+          <p id="lessonChip" class="eyebrow"></p>
+          <h2 id="lessonTitle"></h2>
+          <p id="lessonMeta" class="meta"></p>
+        </header>
+        <div id="volty" class="volty-talk"></div>
+        <div id="interaction" class="interaction"></div>
+        <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+        <details id="callout" class="callout"></details>
+        <footer class="lesson-nav">
+          <button id="btnPrev" class="btn ghost" type="button" data-i18n="prev">← Quay lại</button>
+          <span id="followNote" class="follow-note" hidden data-i18n="follow">Đang theo Captain</span>
+          <button id="btnNext" class="btn primary" type="button" disabled data-i18n="next">Tiếp tục →</button>
+        </footer>
+      </section>
+
+      <aside id="captain" class="captain" hidden aria-label="Bảng điều khiển Captain" data-i18n-attr="aria-label:cap.aria">
+        <header>
+          <p class="eyebrow" data-i18n="cap.code">Mã lớp</p>
+          <p id="roomCode" class="room-code"></p>
+          <p id="joinUrl" class="meta break"></p>
+        </header>
+        <div class="cap-actions">
+          <button id="capSync" class="btn primary" type="button" data-i18n="cap.sync">Đưa cả lớp tới bài này</button>
+          <button id="capSim" class="btn ghost" type="button" data-i18n="cap.sim">Chạy mô phỏng cho cả lớp</button>
+        </div>
+        <h3><span data-i18n="cap.learners">Học viên</span> <span id="capCount" class="badge"></span></h3>
+        <ul id="capLearners" class="cap-learners"></ul>
+        <h3 data-i18n="cap.answers">Câu trả lời</h3>
+        <div id="capStats" class="cap-stats"></div>
+      </aside>
+    </main>
+  </div>
+
+  <noscript>Khóa học cần bật JavaScript. · This course needs JavaScript.</noscript>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

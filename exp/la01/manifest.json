@@ -1,0 +1,117 @@
+{
+  "code": "LA01_BATTERY",
+  "version": "1.2.0",
+  "title": "LA-01 · Lean Manufacturing Awareness — Phiên bản ngành pin lithium / Lithium battery edition",
+  "launch_url": "/exp/la01/index.html",
+  "launch_params": [
+    "session_id",
+    "learner",
+    "lang",
+    "mode",
+    "room",
+    "api"
+  ],
+  "languages": [
+    "vi",
+    "en"
+  ],
+  "default_language": "vi",
+  "modes": [
+    "self",
+    "class"
+  ],
+  "assurance_max": "E0",
+  "quiz": {
+    "server_graded": true,
+    "assurance": "E1",
+    "parts": {
+      "theory": "server/quiz-la01-theory.json",
+      "final": "server/quiz-la01.json"
+    },
+    "completion": "cả hai bài đạt"
+  },
+  "events": [
+    {
+      "event": "experience.started",
+      "payload": {
+        "mode": "string"
+      }
+    },
+    {
+      "event": "lesson.completed",
+      "payload": {
+        "lesson": "t-intro|t-value|t-principles|t-stream|t-flowpull|t-jidoka|t-recap|intro|value|stream|flow|pull|perfection",
+        "attempts": "int"
+      }
+    },
+    {
+      "event": "sim.run",
+      "payload": {
+        "variant": "V1|V2",
+        "packed": "int",
+        "waiting": "int",
+        "starved": "int"
+      }
+    },
+    {
+      "event": "decision.made",
+      "payload": {
+        "point": "p0900|p0930|p0950|other",
+        "ok": "bool",
+        "code": "string"
+      }
+    },
+    {
+      "event": "quiz.submitted",
+      "payload": {
+        "part": "theory|final",
+        "correct": "int",
+        "total": "int",
+        "passed": "bool",
+        "practice": "bool"
+      }
+    },
+    {
+      "event": "experience.completed",
+      "payload": {
+        "minutes": "int",
+        "mistakes": "int"
+      }
+    }
+  ],
+  "max_values": {
+    "sim.run.packed": 50,
+    "sim.run.waiting": 60,
+    "sim.run.starved": 6,
+    "quiz.submitted.correct": 10,
+    "quiz.submitted.total": 10,
+    "lesson.completed.attempts": 20,
+    "experience.completed.minutes": 240,
+    "experience.completed.mistakes": 200
+  },
+  "min_duration_seconds": 600,
+  "offline": true,
+  "third_party": [
+    {
+      "name": "three.js r170",
+      "license": "MIT",
+      "path": "vendor/THREE-LICENSE"
+    }
+  ],
+  "parts": [
+    {
+      "part": 1,
+      "title": "Lý thuyết",
+      "minutes": 15,
+      "gate": "quiz theory ≥ 8/10, đúng tq2 + tq10",
+      "title_en": "Theory"
+    },
+    {
+      "part": 2,
+      "title": "Mô phỏng tình huống",
+      "minutes": 30,
+      "gate": "quiz final ≥ 5/6, đúng q3 + q4",
+      "title_en": "Scenario simulation"
+    }
+  ]
+}

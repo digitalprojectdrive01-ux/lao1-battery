@@ -1,0 +1,15 @@
+{
+  "name": "la01-battery-experience",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "LA-01 Lean Manufacturing Awareness — battery edition, Lean Academy experience (Captain Volty 3D line)",
+  "scripts": {
+    "start": "node server/dev-server.js",
+    "test": "node --test test/*.test.js",
+    "build:practice": "node scripts/build-practice.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

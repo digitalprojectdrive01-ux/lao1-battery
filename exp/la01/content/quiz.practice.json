@@ -1,0 +1,218 @@
+{
+  "code": "LA01_BATTERY_FINAL",
+  "contentVersion": "1.2.0",
+  "passRule": {
+    "minCorrect": 5,
+    "total": 6,
+    "mustCorrect": [
+      "q3",
+      "q4"
+    ],
+    "maxAttempts": 3
+  },
+  "scenario": "Chuyền B cần 40 pack mã Y đạt EOL, có nhãn pin lithium và SOC đúng giới hạn, đóng gói trước hoặc vào 14:00. Lắp ráp đã hoàn thành 48 pack đạt EOL. Đóng gói có 32 pack sẵn sàng giao. Nhật ký cho thấy đóng gói thiếu khay trong hai khoảng đầu, và còn 16 pack đã bàn giao chờ đóng gói ở thời điểm chốt.",
+  "questions": [
+    {
+      "id": "q1",
+      "principle": "Value",
+      "lesson": "value",
+      "prompt": "Đầu ra nào đáp ứng đơn?",
+      "options": [
+        {
+          "id": "A",
+          "text": "48 pack đã lắp ráp."
+        },
+        {
+          "id": "B",
+          "text": "40 pack Y đạt EOL, nhãn và SOC đúng, đóng gói trước hoặc vào 14:00."
+        },
+        {
+          "id": "C",
+          "text": "40 pack Y đã đóng gói, trong đó 5 pack chưa dán nhãn pin lithium."
+        }
+      ],
+      "answer": "B",
+      "explain": "Đơn yêu cầu đúng mã, đạt EOL, nhãn và SOC đúng quy cách, đủ số lượng và đúng hạn. C chỉ có 35 pack giao được; pack thiếu nhãn là lỗi nghiêm trọng của hàng nguy hiểm."
+    },
+    {
+      "id": "q2",
+      "principle": "Value Stream",
+      "lesson": "stream",
+      "prompt": "Yêu cầu bổ sung đi theo hướng nào trong mô hình?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Đóng gói → lắp ráp."
+        },
+        {
+          "id": "B",
+          "text": "Lắp ráp → đóng gói."
+        },
+        {
+          "id": "C",
+          "text": "Cùng chiều với pack."
+        }
+      ],
+      "answer": "A",
+      "explain": "Công đoạn sử dụng gửi yêu cầu về công đoạn cung cấp."
+    },
+    {
+      "id": "q3",
+      "principle": "Flow",
+      "lesson": "flow",
+      "mandatory": true,
+      "prompt": "Dữ kiện nào cần đối chiếu trước?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Sản lượng lắp ráp cuối tuần."
+        },
+        {
+          "id": "B",
+          "text": "Giờ khay đạt EOL, giờ bàn giao và giờ đóng gói thiếu đầu vào."
+        },
+        {
+          "id": "C",
+          "text": "Bỏ kiểm SOC ở đóng gói để xem có nhanh hơn không."
+        }
+      ],
+      "answer": "B",
+      "explain": "Ghép ba mốc thời gian để thấy dòng sản phẩm gián đoạn ở đâu. Bỏ bước kiểm SOC không bao giờ là một phép thử hợp lệ."
+    },
+    {
+      "id": "q4",
+      "principle": "Pull",
+      "lesson": "pull",
+      "mandatory": true,
+      "prompt": "Tín hiệu yêu cầu một khay 8 pack Y, hàng đạt EOL đã sẵn sàng. Làm gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Cấp 16 pack để dự phòng."
+        },
+        {
+          "id": "B",
+          "text": "Chờ gom đủ lô 24 pack."
+        },
+        {
+          "id": "C",
+          "text": "Cấp đúng một khay theo tín hiệu."
+        }
+      ],
+      "answer": "C",
+      "explain": "Lượng bổ sung bám theo nhu cầu đã được xác nhận. Cấp dư tạo thêm tồn pin trong khu vực."
+    },
+    {
+      "id": "q5",
+      "principle": "Perfection",
+      "lesson": "perfection",
+      "prompt": "Chỉ số chính để đánh giá lần thử?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Số pack đạt EOL, đóng gói đúng quy cách, đúng hạn."
+        },
+        {
+          "id": "B",
+          "text": "Số pack lắp ráp."
+        },
+        {
+          "id": "C",
+          "text": "Số lần gửi tin nhắn."
+        }
+      ],
+      "answer": "A",
+      "explain": "Chỉ số này phản ánh trực tiếp mức đáp ứng đơn hàng."
+    },
+    {
+      "id": "q6",
+      "principle": "Perfection",
+      "lesson": "perfection",
+      "prompt": "So sánh hai lần thử thế nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Chọn bất kỳ hai ca."
+        },
+        {
+          "id": "B",
+          "text": "Dùng hai khoảng tương đương; ghi thay đổi, số pack đúng hạn và giữ nguyên các bước EOL, nhãn, SOC."
+        },
+        {
+          "id": "C",
+          "text": "So ca dài hơn với ca ngắn hơn bằng tổng sản lượng."
+        }
+      ],
+      "answer": "B",
+      "explain": "Điều kiện tương đương và cách đo nhất quán giúp giải thích kết quả mà không đánh đổi an toàn."
+    }
+  ],
+  "i18n": {
+    "en": {
+      "scenario": "Line B needs 40 packs of model Y that passed EOL, with a lithium battery label and SOC within limits, packed by 14:00. Assembly has completed 48 packs that passed EOL. Packing has 32 packs ready to ship. The log shows packing was short of trays in the first two intervals, and 16 packs that were handed off are still waiting for packing at cut-off.",
+      "questions": {
+        "q1": {
+          "principle": "Value",
+          "prompt": "Which output meets the order?",
+          "options": {
+            "A": "48 assembled packs.",
+            "B": "40 Y packs that passed EOL, with correct label and SOC, packed by 14:00.",
+            "C": "40 Y packs packed, but 5 of them have no lithium battery label."
+          },
+          "explain": "The order requires the right model, EOL passed, label and SOC to spec, full quantity and on time. C has only 35 shippable packs; a missing label is a serious dangerous-goods defect."
+        },
+        "q2": {
+          "principle": "Value Stream",
+          "prompt": "Which way does the replenishment request go in this model?",
+          "options": {
+            "A": "Packing → assembly.",
+            "B": "Assembly → packing.",
+            "C": "The same direction as the packs."
+          },
+          "explain": "The using process sends the request back to the supplying process."
+        },
+        "q3": {
+          "principle": "Flow",
+          "prompt": "Which data should you compare first?",
+          "options": {
+            "A": "Weekend assembly output.",
+            "B": "When trays passed EOL, when they were handed off, and when packing was starved.",
+            "C": "Skip the SOC check at packing to see if it gets faster."
+          },
+          "explain": "Matching the three timestamps shows where the product flow breaks. Skipping the SOC check is never a valid experiment."
+        },
+        "q4": {
+          "principle": "Pull",
+          "prompt": "The signal asks for one tray of 8 Y packs, and EOL-passed packs are ready. What do you do?",
+          "options": {
+            "A": "Supply 16 packs as a buffer.",
+            "B": "Wait for a full 24-pack batch.",
+            "C": "Supply exactly one tray per the signal."
+          },
+          "explain": "Replenishment follows confirmed demand. Oversupply adds battery stock to the area."
+        },
+        "q5": {
+          "principle": "Perfection",
+          "prompt": "What is the primary measure for the trial?",
+          "options": {
+            "A": "Packs that passed EOL, packed to spec, on time.",
+            "B": "Packs assembled.",
+            "C": "Number of messages sent."
+          },
+          "explain": "This measure directly reflects how well the order is met."
+        },
+        "q6": {
+          "principle": "Perfection",
+          "prompt": "How should you compare two trials?",
+          "options": {
+            "A": "Pick any two shifts.",
+            "B": "Use two comparable intervals; record the change and on-time packs, and keep EOL, label and SOC steps unchanged.",
+            "C": "Compare a longer shift with a shorter one by total output."
+          },
+          "explain": "Comparable conditions and consistent measurement explain the result without trading away safety."
+        }
+      }
+    }
+  },
+  "practice": true
+}

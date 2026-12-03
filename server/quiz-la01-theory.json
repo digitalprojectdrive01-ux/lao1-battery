@@ -1,0 +1,345 @@
+{
+  "code": "LA01_BATTERY_THEORY",
+  "contentVersion": "1.2.0",
+  "passRule": {
+    "minCorrect": 8,
+    "total": 10,
+    "mustCorrect": [
+      "tq2",
+      "tq10"
+    ],
+    "maxAttempts": 3
+  },
+  "scenario": "Bài kiểm tra Phần 1 · Lý thuyết. Đúng ít nhất 8/10 câu (80%), bắt buộc đúng câu 2 và câu 10 (an toàn). Đạt thì mở Phần 2 · Mô phỏng.",
+  "questions": [
+    {
+      "id": "tq1",
+      "principle": "Value",
+      "lesson": "t-value",
+      "prompt": "Theo Lean, \"giá trị\" của một pack pin do ai xác định?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Khách hàng."
+        },
+        {
+          "id": "B",
+          "text": "Trưởng chuyền."
+        },
+        {
+          "id": "C",
+          "text": "Bộ phận kế hoạch."
+        }
+      ],
+      "answer": "A",
+      "explain": "Giá trị luôn được xác định theo góc nhìn khách hàng."
+    },
+    {
+      "id": "tq2",
+      "principle": "Value",
+      "lesson": "t-value",
+      "mandatory": true,
+      "prompt": "Kiểm SOC và dán nhãn pin lithium trước khi đóng thùng thuộc nhóm nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "VA · tạo giá trị trực tiếp."
+        },
+        {
+          "id": "B",
+          "text": "NNVA · cần thiết, phải giữ và chống sai."
+        },
+        {
+          "id": "C",
+          "text": "NVA · lãng phí, nên bỏ để nhanh hơn."
+        }
+      ],
+      "answer": "B",
+      "explain": "Đây là yêu cầu an toàn hàng nguy hiểm. Lean chỉ làm bước này khó sai hơn, không được bỏ."
+    },
+    {
+      "id": "tq3",
+      "principle": "Value",
+      "lesson": "t-value",
+      "prompt": "30 pack đạt EOL nằm chờ ở khu WIP để gom lô là:",
+      "options": [
+        {
+          "id": "A",
+          "text": "VA."
+        },
+        {
+          "id": "B",
+          "text": "NNVA."
+        },
+        {
+          "id": "C",
+          "text": "NVA · lãng phí chờ và tồn kho."
+        }
+      ],
+      "answer": "C",
+      "explain": "Chờ và tồn kho không tạo giá trị, lại làm tăng lượng pin trong khu vực."
+    },
+    {
+      "id": "tq4",
+      "principle": "5 nguyên lý",
+      "lesson": "t-principles",
+      "prompt": "Thứ tự đúng của 5 nguyên lý Lean là:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Value → Value Stream → Flow → Pull → Perfection."
+        },
+        {
+          "id": "B",
+          "text": "Flow → Value → Pull → Value Stream → Perfection."
+        },
+        {
+          "id": "C",
+          "text": "Pull → Flow → Value → Value Stream → Perfection."
+        }
+      ],
+      "answer": "A",
+      "explain": "Bắt đầu từ khách hàng, nhìn cả dòng, làm cho chảy, kéo theo nhu cầu, rồi cải tiến liên tục."
+    },
+    {
+      "id": "tq5",
+      "principle": "Value Stream",
+      "lesson": "t-stream",
+      "prompt": "Dòng giá trị (value stream) bao gồm:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Chỉ các bước tạo giá trị."
+        },
+        {
+          "id": "B",
+          "text": "Mọi bước của sản phẩm và dòng thông tin, từ lúc nhận đơn tới lúc giao."
+        },
+        {
+          "id": "C",
+          "text": "Chỉ trạm mình đang làm."
+        }
+      ],
+      "answer": "B",
+      "explain": "Nhìn cả dòng, kể cả chờ đợi và thông tin, mới thấy được lãng phí."
+    },
+    {
+      "id": "tq6",
+      "principle": "Value Stream",
+      "lesson": "t-stream",
+      "prompt": "Trong sản xuất cell, công đoạn thường giữ cell lâu nhất là:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Tráng phủ điện cực (coating)."
+        },
+        {
+          "id": "B",
+          "text": "Hóa thành và ủ ổn định (formation & aging)."
+        },
+        {
+          "id": "C",
+          "text": "Xẻ băng (slitting)."
+        }
+      ],
+      "answer": "B",
+      "explain": "Formation và aging kéo dài từ vài ngày tới khoảng 3 tuần."
+    },
+    {
+      "id": "tq7",
+      "principle": "Pull",
+      "lesson": "t-flowpull",
+      "prompt": "Pull (kéo theo nhu cầu) nghĩa là:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Làm càng nhiều càng tốt để có sẵn hàng."
+        },
+        {
+          "id": "B",
+          "text": "Công đoạn sau phát tín hiệu, công đoạn trước chỉ cấp đúng lượng được yêu cầu."
+        },
+        {
+          "id": "C",
+          "text": "Đẩy hàng theo dự báo tuần."
+        }
+      ],
+      "answer": "B",
+      "explain": "Tín hiệu đi ngược từ công đoạn sử dụng về công đoạn cung cấp."
+    },
+    {
+      "id": "tq8",
+      "principle": "Flow",
+      "lesson": "t-flowpull",
+      "prompt": "FIFO với khay cell nghĩa là:",
+      "options": [
+        {
+          "id": "A",
+          "text": "Lấy khay dễ lấy nhất."
+        },
+        {
+          "id": "B",
+          "text": "Lấy khay vào trước còn trong hạn lưu kho; khay quá hạn tách ra, báo để re-check OCV theo SOP."
+        },
+        {
+          "id": "C",
+          "text": "Lấy khay mới nhất vì OCV tốt hơn."
+        }
+      ],
+      "answer": "B",
+      "explain": "Cell để lâu tự xả và lệch OCV, nên FIFO luôn đi kèm hạn lưu kho."
+    },
+    {
+      "id": "tq9",
+      "principle": "Flow",
+      "lesson": "t-flowpull",
+      "prompt": "Số khay chờ tối đa ở khu pin được quyết định thế nào?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Mỗi operator tự quyết theo tình hình."
+        },
+        {
+          "id": "B",
+          "text": "Theo nhu cầu sản xuất và phải được EHS duyệt theo thiết kế phòng cháy."
+        },
+        {
+          "id": "C",
+          "text": "Không cần giới hạn nếu còn chỗ trống."
+        }
+      ],
+      "answer": "B",
+      "explain": "Tồn pin có giới hạn an toàn; không để hàng chờ tràn ra lối đi."
+    },
+    {
+      "id": "tq10",
+      "principle": "Jidoka",
+      "lesson": "t-jidoka",
+      "mandatory": true,
+      "prompt": "Phát hiện cell bị móp, phồng hoặc nóng trên chuyền. Bạn làm gì?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Lau sạch rồi cấp tiếp cho kịp đơn."
+        },
+        {
+          "id": "B",
+          "text": "Dừng – cách ly vào thùng cách ly – báo Line Leader."
+        },
+        {
+          "id": "C",
+          "text": "Bỏ vào thùng phế phẩm thường."
+        }
+      ],
+      "answer": "B",
+      "explain": "Cell hỏng có thể gây chập hoặc thoát nhiệt. An toàn trước, dòng chảy sau."
+    }
+  ],
+  "i18n": {
+    "en": {
+      "scenario": "Part 1 · Theory test. Get at least 8 of 10 correct (80%); questions 2 and 10 (safety) must be correct. Passing unlocks Part 2 · Simulation.",
+      "questions": {
+        "tq1": {
+          "principle": "Value",
+          "prompt": "In Lean, who defines the \"value\" of a battery pack?",
+          "options": {
+            "A": "The customer.",
+            "B": "The line leader.",
+            "C": "The planning department."
+          },
+          "explain": "Value is always defined from the customer's point of view."
+        },
+        "tq2": {
+          "principle": "Value",
+          "prompt": "Checking SOC and applying the lithium battery label before cartoning belongs to which group?",
+          "options": {
+            "A": "VA · directly adds value.",
+            "B": "NNVA · necessary; keep it and mistake-proof it.",
+            "C": "NVA · waste; remove it to go faster."
+          },
+          "explain": "This is a dangerous-goods safety requirement. Lean only makes this step harder to get wrong; it must never be skipped."
+        },
+        "tq3": {
+          "principle": "Value",
+          "prompt": "30 EOL-passed packs waiting in the WIP area to be batched are:",
+          "options": {
+            "A": "VA.",
+            "B": "NNVA.",
+            "C": "NVA · waiting and inventory waste."
+          },
+          "explain": "Waiting and inventory add no value and increase the batteries in the area."
+        },
+        "tq4": {
+          "principle": "5 principles",
+          "prompt": "The correct order of the 5 Lean principles is:",
+          "options": {
+            "A": "Value → Value Stream → Flow → Pull → Perfection.",
+            "B": "Flow → Value → Pull → Value Stream → Perfection.",
+            "C": "Pull → Flow → Value → Value Stream → Perfection."
+          },
+          "explain": "Start from the customer, see the whole stream, make it flow, pull to demand, then improve continuously."
+        },
+        "tq5": {
+          "principle": "Value Stream",
+          "prompt": "The value stream includes:",
+          "options": {
+            "A": "Only the value-adding steps.",
+            "B": "Every step of the product and information flow, from order to delivery.",
+            "C": "Only your own station."
+          },
+          "explain": "Only by seeing the whole stream, including waiting and information, can you see the waste."
+        },
+        "tq6": {
+          "principle": "Value Stream",
+          "prompt": "In cell manufacturing, the step that usually holds cells the longest is:",
+          "options": {
+            "A": "Electrode coating.",
+            "B": "Formation & aging.",
+            "C": "Slitting."
+          },
+          "explain": "Formation and aging last from a few days to about 3 weeks."
+        },
+        "tq7": {
+          "principle": "Pull",
+          "prompt": "Pull means:",
+          "options": {
+            "A": "Make as much as possible so stock is ready.",
+            "B": "The next process sends a signal; the previous process supplies only what was requested.",
+            "C": "Push goods according to the weekly forecast."
+          },
+          "explain": "The signal travels back from the using process to the supplying process."
+        },
+        "tq8": {
+          "principle": "Flow",
+          "prompt": "FIFO for cell trays means:",
+          "options": {
+            "A": "Take the easiest tray to reach.",
+            "B": "Take the tray that came in first and is still within storage life; set out-of-date trays aside and report for an OCV re-check per SOP.",
+            "C": "Take the newest tray because its OCV is better."
+          },
+          "explain": "Stored cells self-discharge and their OCV drifts, so FIFO always goes with storage life."
+        },
+        "tq9": {
+          "principle": "Flow",
+          "prompt": "How is the maximum number of waiting trays in a battery area decided?",
+          "options": {
+            "A": "Each operator decides as needed.",
+            "B": "By production demand, approved by EHS according to the fire-protection design.",
+            "C": "No limit is needed if there is free space."
+          },
+          "explain": "Battery stock has a safety limit; never let waiting stock spill into walkways."
+        },
+        "tq10": {
+          "principle": "Jidoka",
+          "prompt": "You find a dented, swollen or hot cell on the line. What do you do?",
+          "options": {
+            "A": "Wipe it clean and keep supplying to meet the order.",
+            "B": "Stop – quarantine it in the quarantine bin – report to the Line Leader.",
+            "C": "Throw it in the normal scrap bin."
+          },
+          "explain": "A damaged cell can short or go into thermal runaway. Safety first, flow second."
+        }
+      }
+    }
+  }
+}

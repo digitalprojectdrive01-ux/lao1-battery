@@ -1,0 +1,75 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node scripts/build-vercel.js",
+  "outputDirectory": "public",
+  "installCommand": "echo no-deps",
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "{server/*.json,exp/la01/manifest.json,exp/la01/content/la01*.json,exp/la01/js/grade.js}",
+      "maxDuration": 10
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api/index?__path=:path*"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/exp/la01/",
+      "permanent": false
+    },
+    {
+      "source": "/la01",
+      "destination": "/exp/la01/",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/exp/la01/(.*)\\.(js|css|json|html)",
+      "headers": [
+        {
+          "key": "cache-control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/exp/la01/assets/(.*)",
+      "headers": [
+        {
+          "key": "cache-control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/exp/la01/vendor/(.*)",
+      "headers": [
+        {
+          "key": "cache-control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "x-content-type-options",
+          "value": "nosniff"
+        },
+        {
+          "key": "referrer-policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,393 @@
+{
+  "meta": {
+    "part": 1,
+    "title": "Part 1 · Theory",
+    "en": "Part 1 · Theory",
+    "minutes": 15,
+    "model": "G.T.V.T · Introduce – Present – Apply – Review",
+    "contentVersion": "1.2.0"
+  },
+  "steps": [
+    {
+      "id": "t-intro",
+      "kind": "theory",
+      "part": 1,
+      "phase": "Introduce",
+      "chip": "T1",
+      "principle": { "vi": "Lean là gì?", "en": "What is Lean?" },
+      "goal": "Say what Lean is in one sentence, and why it matters on a battery line.",
+      "minutes": 1.5,
+      "volty": [
+        "Hi, I'm Captain Volty! In the next 15 minutes we will learn the 6 key ideas of Lean, each with an animation.",
+        "Watch the picture first, then read the card. Click ↻ to replay the animation at any time."
+      ],
+      "cards": [
+        {
+          "visual": "lean-filter",
+          "title": "Lean = keep what the customer needs, drop what they don't",
+          "lead": "Every task on the line either makes the pack better or just takes time.",
+          "bullets": [
+            "Lean (lean manufacturing) helps you see the time the customer does not pay for.",
+            "Lean is not about rushing or cutting people.",
+            "Every safety and quality step always stays in place."
+          ],
+          "example": "You order a bowl of pho: you pay for a good, hot, correct bowl. You do not pay for the 15 minutes you sat waiting.",
+          "terms": [{ "t": "Lean", "d": "A way of working that comes from Toyota (TPS): create the right value, remove waste." }]
+        },
+        {
+          "visual": "battery-cost",
+          "title": "Why does a battery line need Lean even more?",
+          "lead": "Cells are the most expensive thing on the line, and batteries are dangerous goods.",
+          "bullets": [
+            "About 3/4 of a cell's price is materials. A damaged pack loses almost all of that money.",
+            "New cell plants often scrap 15–30% of output in their first years.",
+            "Leaving lots of batteries waiting takes space and raises fire risk."
+          ],
+          "onLine": "Cutting waste on a battery line saves money and makes it safer.",
+          "source": { "text": "BNEF via Visual Capitalist; Fraunhofer FFB", "url": "https://www.ffb.fraunhofer.de/en/press/news/the-ramp-up-of-a-gigafactory-in-battery-cell-production.html" }
+        },
+        {
+          "visual": "roadmap",
+          "title": "Your 15-minute route",
+          "lead": "6 short topics, each ending with 1 quick question.",
+          "bullets": [
+            "Value and waste → 5 principles → Battery value stream → Push and pull → Stop on abnormality.",
+            "At the end there is a 10-question test. 8 or more correct unlocks Part 2 · Simulation."
+          ]
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "id": "t-intro.check",
+        "prompt": "Which statement about Lean is correct?",
+        "options": [
+          { "id": "A", "text": "Work as fast as possible and skip checks if needed." },
+          { "id": "B", "text": "Keep what the customer needs, remove waste, keep safety and quality intact." },
+          { "id": "C", "text": "Reduce the number of people on the line." }
+        ],
+        "correct": "B",
+        "feedback": {
+          "A": "Skipping checks is not Lean. On a battery line it is a safety risk.",
+          "B": "That's right! Lean starts from the customer and never trades away safety.",
+          "C": "Lean is not about cutting people. Lean removes waste from the way we work."
+        }
+      }
+    },
+    {
+      "id": "t-value",
+      "kind": "theory",
+      "part": 1,
+      "phase": "Present",
+      "chip": "T2",
+      "principle": { "vi": "Giá trị và lãng phí", "en": "Value vs. waste" },
+      "goal": "Put any task on the line into the right group: value-adding, necessary, or waste.",
+      "minutes": 2.5,
+      "volty": [
+        "Every task on the line falls into 1 of 3 bins: green, yellow, red. Watch each task drop into its bin."
+      ],
+      "cards": [
+        {
+          "visual": "three-bins",
+          "title": "Three bins: Green · Yellow · Red",
+          "lead": "Ask one question: \"Does this task make the pack better in the way the customer wants?\"",
+          "groups": [
+            { "kind": "va", "name": "VA · Value-adding", "text": "Changes the pack exactly as the customer needs.", "ex": "Welding cells into a pack, fitting the BMS" },
+            { "kind": "nnva", "name": "NNVA · Necessary", "text": "Does not make the pack better, but is required for safety, quality or law.", "ex": "EOL test, SOC check, lithium battery label" },
+            { "kind": "nva", "name": "NVA · Waste", "text": "Adds no value; can be reduced or removed.", "ex": "Packs waiting, searching for trays, overproduction" }
+          ],
+          "terms": [
+            { "t": "VA", "d": "Value-added." },
+            { "t": "NNVA", "d": "Necessary non-value-added: required but adds no value." },
+            { "t": "NVA", "d": "Non-value-added: waste." }
+          ]
+        },
+        {
+          "visual": "nnva-gate",
+          "title": "Yellow bin: keep it, make it hard to get wrong",
+          "lead": "EOL, SOC and the lithium battery label are safety gates. Packs go through the gate, never around it.",
+          "bullets": [
+            "Never skip these steps to be \"faster\".",
+            "Lean makes the gate faster and harder to get wrong, e.g. a scanner that matches the label to the part number, an OCV/SOC gate before cartoning.",
+            "The red bin is different: find the cause and reduce it. LA-02 teaches how to hunt the 8 wastes."
+          ],
+          "example": "Fastening a seat belt takes a few seconds and does not make the car faster, but nobody skips it.",
+          "terms": [{ "t": "Poka-yoke", "d": "Mistake-proofing: designing so errors are hard to make, e.g. a beep when the label does not match." }]
+        }
+      ],
+      "check": {
+        "type": "classify",
+        "id": "t-value.classify",
+        "prompt": "Put the 6 tasks into the right bins.",
+        "classes": [
+          { "id": "va", "text": "VA" },
+          { "id": "nnva", "text": "NNVA" },
+          { "id": "nva", "text": "NVA" }
+        ],
+        "items": [
+          { "id": "weld", "text": "Welding nickel strips to join cells into a pack", "correct": "va", "why": "Changes the pack exactly as the customer needs." },
+          { "id": "eol", "text": "Running the EOL insulation and BMS test", "correct": "nnva", "why": "Does not make the pack better but is required for quality and safety." },
+          { "id": "label", "text": "Applying the lithium battery label and checking SOC before cartoning", "correct": "nnva", "why": "A dangerous-goods requirement. Keep it and mistake-proof it." },
+          { "id": "wait", "text": "30 packs that passed EOL waiting to be batched before packing", "correct": "nva", "why": "Waiting and inventory: waste, and it increases the batteries in the area." },
+          { "id": "search", "text": "Walking to another area to find a tray of the right bin", "correct": "nva", "why": "Motion and searching: waste." },
+          { "id": "bms", "text": "Fitting and connecting the BMS to the pack", "correct": "va", "why": "Adds a function the customer needs." }
+        ]
+      }
+    },
+    {
+      "id": "t-principles",
+      "kind": "theory",
+      "part": 1,
+      "phase": "Present",
+      "chip": "T3",
+      "principle": { "vi": "5 nguyên lý Lean", "en": "Five Lean principles" },
+      "goal": "Remember the 5 principles in order, and the question each one asks.",
+      "minutes": 2.5,
+      "volty": [
+        "The 5 principles are 5 questions linked into a loop. Click each tile to hear its question."
+      ],
+      "cards": [
+        {
+          "visual": "principles-loop",
+          "title": "The loop of 5 Lean questions",
+          "lead": "Go in order 1 → 5, then back to 1.",
+          "principles": [
+            { "id": "value", "vi": "Giá trị", "en": "Value", "q": "What does the customer really need?", "text": "Right model, right cell bin, passed EOL, correct label and SOC, full quantity, on time." },
+            { "id": "stream", "vi": "Dòng giá trị", "en": "Value Stream", "q": "Where do the product and information go?", "text": "Map every step from order to delivery to see where things wait." },
+            { "id": "flow", "vi": "Dòng chảy", "en": "Flow", "q": "How do we keep goods moving evenly, without piling up?", "text": "Smaller batches, less waiting stock between stations." },
+            { "id": "pull", "vi": "Kéo", "en": "Pull", "q": "Who says when to make more?", "text": "The next station sends a signal; the previous one supplies only what was asked for." },
+            { "id": "perfection", "vi": "Hoàn thiện", "en": "Perfection", "q": "How do we get better every day?", "text": "Try a small change, measure it with data, then start the loop again." }
+          ],
+          "example": "Like cooking a family meal: ask what everyone wants → list the tasks → cook in time → serve when people are hungry → cook better next time.",
+          "source": { "text": "Lean Enterprise Institute", "url": "https://www.lean.org/lexicon-terms/lean-thinking-and-practice/" }
+        }
+      ],
+      "check": {
+        "type": "order",
+        "id": "t-principles.order",
+        "prompt": "Click the 5 principles in the correct order.",
+        "items": [
+          { "id": "pull", "text": "Pull" },
+          { "id": "value", "text": "Value" },
+          { "id": "perfection", "text": "Perfection" },
+          { "id": "flow", "text": "Flow" },
+          { "id": "stream", "text": "Value Stream" }
+        ],
+        "correctOrder": ["value", "stream", "flow", "pull", "perfection"],
+        "feedbackOk": "Spot on! Start with the customer, end with improvement, then repeat.",
+        "feedbackWrong": "Not quite. Hint: always start from the customer (Value), and see the whole stream (Value Stream) before making it flow (Flow)."
+      }
+    },
+    {
+      "id": "t-stream",
+      "kind": "theory",
+      "part": 1,
+      "phase": "Present",
+      "chip": "T4",
+      "principle": { "vi": "Dòng giá trị của pin", "en": "Battery value stream" },
+      "goal": "Describe a cell's journey, from the cell plant to the shipping carton on our line.",
+      "minutes": 2.5,
+      "volty": [
+        "Follow one cell from electrode slurry to the shipping carton. Notice where it waits the longest."
+      ],
+      "cards": [
+        {
+          "visual": "cell-journey",
+          "title": "Leg 1 · The cell plant",
+          "lead": "Most of the time, the cell just waits: formation and aging.",
+          "bullets": [
+            "Electrode steps run very fast. Formation and aging take from a few days to about 3 weeks.",
+            "At the end, each cell is measured for OCV/IR and sorted into a bin. That is why a pack must use cells from the same bin."
+          ],
+          "onLine": "Cells reaching us already carry a lot of time and money. Handle with care and use the right bin.",
+          "terms": [
+            { "t": "Formation", "d": "The first charge–discharge that activates the cell." },
+            { "t": "Aging", "d": "Letting cells rest, then re-measuring them to screen out weak ones." },
+            { "t": "OCV/IR", "d": "Open-circuit voltage / internal resistance, used for binning." }
+          ],
+          "source": { "text": "Battery Design; ORNL", "url": "https://www.batterydesign.net/manufacture/cell-manufacturing/battery-cell-manufacturing-process/formation-aging/" }
+        },
+        {
+          "visual": "pack-line-flows",
+          "title": "Leg 2 · Our pack line",
+          "lead": "Goods move one way; information moves the other way.",
+          "bullets": [
+            "Goods (green arrow): Graded cell supply → Welding/assembly → EOL test → Packing.",
+            "Information (yellow card): packing signals back to the previous station when it needs more.",
+            "The cell lot number and pack serials travel with the tray, so the right packs can be traced within minutes if there is a problem."
+          ],
+          "terms": [{ "t": "Traceability", "d": "Knowing which cell lot each pack used, and when and where it was built." }]
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "id": "t-stream.check",
+        "prompt": "At the cell plant, where do cells wait the longest?",
+        "options": [
+          { "id": "A", "text": "Electrode coating" },
+          { "id": "B", "text": "Formation & aging" },
+          { "id": "C", "text": "Slitting" }
+        ],
+        "correct": "B",
+        "feedback": {
+          "A": "Coating runs continuously and very fast. The longest wait is formation and aging.",
+          "B": "Correct! From a few days to about 3 weeks.",
+          "C": "Slitting is quite fast. The longest wait is formation and aging."
+        }
+      }
+    },
+    {
+      "id": "t-flowpull",
+      "kind": "theory",
+      "part": 1,
+      "phase": "Present",
+      "chip": "T5",
+      "principle": { "vi": "Đẩy và kéo", "en": "Push vs. Pull" },
+      "goal": "Tell push from pull, take trays in FIFO order, and know when not to supply.",
+      "minutes": 2.5,
+      "volty": [
+        "Same line, two ways to supply. Look at the picture: how does the waiting stock build up in the top lane, and what about the bottom one?"
+      ],
+      "cards": [
+        {
+          "visual": "push-vs-pull",
+          "title": "Push in batches · Pull by signal",
+          "lead": "Push: the previous station sends everything it finishes. Pull: the next station says how many it needs, and gets exactly that.",
+          "compare": [
+            { "label": "Push", "kind": "nva", "points": ["Goods pile up between two stations", "The next station is either idle or flooded", "Battery stock grows"] },
+            { "label": "Pull", "kind": "va", "points": ["One tray at a time, on a signal card", "Goods flow evenly", "Abnormalities are easy to see"] }
+          ],
+          "example": "A buffet: the kitchen cooks more when a tray is nearly empty (pull), instead of cooking one huge pot in the morning that slowly goes cold (push).",
+          "terms": [{ "t": "Kanban", "d": "A card or signal telling the previous station how much to supply." }]
+        },
+        {
+          "visual": "fifo-shelf",
+          "title": "FIFO: first in, first out, and still in date",
+          "lead": "Always take the cell tray that came in first, as long as it is still within its storage life.",
+          "bullets": [
+            "Cells stored too long self-discharge and their OCV drifts.",
+            "Out-of-date trays: do not supply them to the line. Set them aside and report to the Line Leader for an OCV re-check per SOP.",
+            "The number of waiting trays has an EHS-approved limit. Never let stock spill into walkways."
+          ],
+          "example": "Your fridge at home: drink the milk you bought first, and keep any expired carton aside, don't drink it.",
+          "source": { "text": "Samsung 30Q datasheet; FM DS 7-112", "url": "https://www.fm.com/insights/lithium-ion-battery-hazards-fm-releases-first-ever-comprehensive-guidance" }
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "id": "t-flowpull.check",
+        "prompt": "Packing signals for 1 tray of 10 packs. Assembly has 30 packs that passed EOL. With pull, what do you do?",
+        "options": [
+          { "id": "A", "text": "Move all 30 packs to save trips." },
+          { "id": "B", "text": "Move exactly 1 tray of 10 packs per the signal." },
+          { "id": "C", "text": "Wait until 50 packs are ready, then move them at once." }
+        ],
+        "correct": "B",
+        "feedback": {
+          "A": "Oversupply piles up stock before packing and increases battery inventory.",
+          "B": "Correct! Supply exactly what was signalled.",
+          "C": "Batching leaves packing idle, then floods it."
+        }
+      }
+    },
+    {
+      "id": "t-jidoka",
+      "kind": "theory",
+      "part": 1,
+      "phase": "Apply",
+      "chip": "T6",
+      "principle": { "vi": "Dừng khi có bất thường", "en": "Jidoka & Perfection" },
+      "goal": "Know the 3 immediate steps for an abnormal cell, and how to measure a small improvement.",
+      "minutes": 2,
+      "volty": [
+        "Lean is not about keeping the line running at all costs. Stopping at the right moment when something is abnormal: that is Lean."
+      ],
+      "cards": [
+        {
+          "visual": "jidoka-steps",
+          "title": "3 steps: Stop – Quarantine – Report",
+          "lead": "A cell that is dropped, dented, swollen, has a torn sleeve, is hot or smells odd: never supply it.",
+          "steps": [
+            { "n": "1", "t": "Stop", "d": "Stop loading cells into the tray." },
+            { "n": "2", "t": "Quarantine", "d": "Put the cell in the designated quarantine bin. Not in the normal scrap bin." },
+            { "n": "3", "t": "Report", "d": "Report to the Line Leader per the abnormality (andon) SOP." }
+          ],
+          "example": "When a warning light comes on in your car, you stop and check; you don't keep driving to be on time.",
+          "terms": [{ "t": "Jidoka", "d": "Automation with a human touch (autonomation): stop when an abnormality is detected, never pass a defect on." }],
+          "source": { "text": "Samsung 30Q datasheet; FM", "url": "https://www.fm.com/insights/lithium-ion-battery-hazards-fm-releases-first-ever-comprehensive-guidance" }
+        },
+        {
+          "visual": "improve-measure",
+          "title": "Perfection: try small, measure with numbers",
+          "lead": "Change one thing at a time, then compare before and after under the same conditions.",
+          "bullets": [
+            "The most important number is what the customer receives: good packs, packed to spec, shipped on time.",
+            "Don't just look at how many packs were assembled.",
+            "Any change to waiting trays or stock locations must go through change control and EHS approval."
+          ],
+          "terms": [{ "t": "PDCA", "d": "Plan → Do → Check → Act: a small improvement loop." }]
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "id": "t-jidoka.check",
+        "prompt": "You see a slightly swollen cell in a tray and the order is urgent. What do you do?",
+        "options": [
+          { "id": "A", "text": "Keep supplying, since its OCV still reads fine." },
+          { "id": "B", "text": "Stop – quarantine the cell in the quarantine bin – report to the Line Leader." },
+          { "id": "C", "text": "Throw it in the normal scrap bin and carry on." }
+        ],
+        "correct": "B",
+        "blocked": ["A", "C"],
+        "feedback": {
+          "A": "Never. A swollen cell may be damaged inside and can short or go into thermal runaway.",
+          "B": "Correct! Safety first, flow second.",
+          "C": "The normal scrap bin is not for damaged cells. The cell must go into the quarantine bin and be reported to the Line Leader."
+        }
+      }
+    },
+    {
+      "id": "t-recap",
+      "kind": "theory",
+      "part": 1,
+      "phase": "Review",
+      "chip": "T7",
+      "principle": { "vi": "Tổng kết Phần 1", "en": "Part 1 recap" },
+      "goal": "Quickly review 5 things before the test.",
+      "minutes": 1,
+      "volty": [
+        "5 things to take to the line. After this comes the 10-question test; 8 or more correct unlocks Part 2."
+      ],
+      "cards": [
+        {
+          "visual": "recap-tiles",
+          "title": "5 things to remember",
+          "recap": [
+            { "icon": "target", "t": "The customer defines value", "d": "Right model, right bin, passed EOL, correct label and SOC, full quantity, on time." },
+            { "icon": "bins", "t": "3 bins", "d": "Green: do it well · Yellow: keep and mistake-proof · Red: reduce." },
+            { "icon": "loop", "t": "5 principles", "d": "Value → Value Stream → Flow → Pull → Perfection." },
+            { "icon": "kanban", "t": "Pull on signal", "d": "FIFO within date, waiting stock within the EHS-approved limit." },
+            { "icon": "stop", "t": "Stop on abnormality", "d": "Stop – quarantine – report to the Line Leader." }
+          ]
+        }
+      ],
+      "check": {
+        "type": "ack",
+        "id": "t-recap.ack",
+        "prompt": "I'm ready for the theory test."
+      }
+    },
+    {
+      "id": "t-quiz",
+      "kind": "quiz",
+      "part": 1,
+      "quizPart": "theory",
+      "phase": "Review",
+      "chip": "T test",
+      "principle": { "vi": "Kiểm tra lý thuyết", "en": "Theory check" },
+      "minutes": 3,
+      "volty": [
+        "10 questions. You need at least 8 correct (80%), and both safety questions must be correct. You have up to 3 attempts."
+      ]
+    }
+  ]
+}

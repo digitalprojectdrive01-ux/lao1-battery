@@ -1,0 +1,5 @@
+# Answer keys for offline practice are never uploaded (the API grades on the server)
+exp/la01/content/*.practice.json
+public/
+test/
+node_modules/

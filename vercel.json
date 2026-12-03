@@ -5,7 +5,6 @@
   "outputDirectory": "public",
   "installCommand": "echo no-deps",
   "cleanUrls": false,
-  "trailingSlash": false,
   "functions": {
     "api/index.js": {
       "includeFiles": "{server/*.json,exp/la01/manifest.json,exp/la01/content/la01*.json,exp/la01/js/grade.js}",
@@ -27,6 +26,16 @@
     {
       "source": "/la01",
       "destination": "/exp/la01/",
+      "permanent": false
+    },
+    {
+      "source": "/exp/la01",
+      "destination": "/exp/la01/",
+      "permanent": false
+    },
+    {
+      "source": "/shell",
+      "destination": "/shell/",
       "permanent": false
     }
   ],
